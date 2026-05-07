@@ -1,6 +1,22 @@
 # Diffusion Fingerprint Reconstruction
 
-## 📝 What We Tried to Make
+## � Overview
+
+Built a forensic AI fingerprint pipeline from scratch.
+
+Most fingerprints found at crime scenes are too damaged for current systems to use. I built a two-stage AI that fixes that.
+
+**Stage 1 — Conditional DDPM** reconstructs damaged fingerprints. Given a smudged, partial, or noisy input, the model generates multiple plausible ridge completions conditioned on the visible evidence. SSIM 0.64 on severely degraded 96×96 prints after 100 epochs.
+
+**Stage 2 — EfficientNet-B0 + ArcFace embedding** matches reconstructions against a 5400-print database and returns ranked suspects with probability scores, GradCAM heatmaps, and a full PDF forensic report.
+
+Built entirely on free Colab T4 GPUs. Code + notebooks on GitHub.
+
+Limitations acknowledged: 96×96 resolution and 10 images/subject cap the matching accuracy. Future work: higher resolution, perceptual loss, and larger datasets.
+
+---
+
+## �📝 What We Tried to Make
 
 In this project, we aimed to reconstruct degraded or noisy fingerprint images using a **Conditional Denoising Diffusion Probabilistic Model (DDPM)** with a U-Net architecture. Fingerprint recognition systems often fail or drop in accuracy when sensor data is corrupted, noisy, or partial. The goal here was to condition a diffusion process on the degraded images so that it could "hallucinate" or intelligently restore the original fingerprint ridges and structures.
 
